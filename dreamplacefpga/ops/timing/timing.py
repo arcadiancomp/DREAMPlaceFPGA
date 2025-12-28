@@ -13,10 +13,33 @@ from torch.autograd import Function
 from torch import nn
 import numpy as np
 from matplotlib import pyplot as plt
-import dreamplacefpga.ops.timing.timer_cpp as timer_cpp
+#import dreamplacefpga.ops.timing.timer_cpp as timer_cpp
+#import dreamplacefpga.configure as configure
+#if configure.compile_configurations["CUDA_FOUND"] == "TRUE": 
+#    import dreamplacefpga.ops.timing.timer_cuda as timer_cuda
 import dreamplacefpga.configure as configure
-if configure.compile_configurations["CUDA_FOUND"] == "TRUE": 
-    import dreamplacefpga.ops.timing.timer_cuda as timer_cuda
+
+# Prefer CUDA extension if available; otherwise fall back to CPU extension.
+# Also provide a compatible "timer_cpp" alias because this file uses timer_cpp.*
+timer_cuda = None
+timer_cpp = None
+
+if configure.compile_configurations["CUDA_FOUND"] == "TRUE":
+    try:
+        import dreamplacefpga.ops.timing.timer_cuda as timer_cuda
+    except ImportError:
+        timer_cuda = None
+
+# CPU extension may not be built/installed in some setups; try it, but allow fallback.
+try:
+    import dreamplacefpga.ops.timing.timer_cpp as timer_cpp
+except ImportError:
+    timer_cpp = None
+
+# If CPU module is missing but CUDA module exists, use CUDA module for the helper APIs
+# (report_wns_tns, etc.). This at least lets GPU runs proceed.
+if timer_cpp is None and timer_cuda is not None:
+    timer_cpp = timer_cuda
 import pickle
 import logging
 import time

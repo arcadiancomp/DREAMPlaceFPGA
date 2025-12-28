@@ -1,0 +1,57 @@
+
+# Build artifacts
+build/
+install/
+*.so
+*.a
+*.o
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# CUDA
+*.ptx
+*.cubin
+
+# Generated results
+results/
+
+# IDEs
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+install/
+*.so
+*.a
+*.o
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# CUDA
+*.ptx
+*.cubin
+
+# IDEs
+.vscode/
+.idea/
